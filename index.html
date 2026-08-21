@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IDEAL-AI Assistant</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#fff0f5;
+padding:20px;
+}
+
+/* HEADER */
+
+.header{
+text-align:center;
+margin-bottom:20px;
+}
+
+.header h1{
+font-size:4rem;
+color:#d63384;
+}
+
+.header p{
+font-size:1.2rem;
+color:#666;
+}
+
+/* WELCOME CARD */
+
+.welcome-card{
+background:white;
+padding:25px;
+border-radius:20px;
+text-align:center;
+margin-bottom:20px;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.welcome-card h2{
+color:#d63384;
+margin-bottom:10px;
+}
+
+/* STATS */
+
+.stats-container{
+display:flex;
+gap:15px;
+margin-bottom:20px;
+flex-wrap:wrap;
+}
+
+.stat-card{
+flex:1;
+min-width:180px;
+background:white;
+padding:20px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.stat-card h3{
+color:#ff1493;
+font-size:2rem;
+}
+
+.stat-card p{
+color:#555;
+}
+
+/* MAIN LAYOUT */
+
+.layout{
+display:flex;
+gap:20px;
+}
+
+/* LEFT SIDEBAR */
+
+.sidebar{
+width:260px;
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+.sidebar-card{
+background:white;
+padding:18px;
+border-radius:15px;
+cursor:pointer;
+font-weight:600;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+transition:.3s;
+}
+
+.sidebar-card:hover{
+background:#ff1493;
+color:white;
+transform:translateY(-3px);
+}
+
+/* WORKSPACE */
+
+.workspace{
+flex:1;
+background:white;
+padding:25px;
+border-radius:20px;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.tool{
+display:none;
+}
+
+.tool.active{
+display:block;
+}
+
+.workspace h2{
+color:#d63384;
+margin-bottom:15px;
+}
+
+input,
+textarea{
+width:100%;
+padding:12px;
+border:1px solid #ddd;
+border-radius:10px;
+margin-bottom:15px;
+}
+
+textarea{
+height:150px;
+resize:none;
+}
+
+button{
+background:#ff1493;
+color:white;
+border:none;
+padding:12px 20px;
+border-radius:10px;
+cursor:pointer;
+font-weight:bold;
+}
+
+button:hover{
+background:#d63384;
+}
+
+.output{
+margin-top:20px;
+padding:15px;
+background:#fff0f5;
+border-radius:10px;
+white-space:pre-wrap;
+}
+
+/* FLOATING ASSISTANT */
+
+.floating-ai{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#ff1493;
+color:white;
+padding:15px 22px;
+border-radius:50px;
+cursor:pointer;
+font-weight:bold;
+box-shadow:0 8px 25px rgba(0,0,0,.2);
+}
+
+.floating-ai:hover{
+background:#d63384;
+}
+
+/* FOOTER */
+
+footer{
+margin-top:25px;
+text-align:center;
+color:#d63384;
+font-weight:600;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+.layout{
+flex-direction:column;
+}
+
+.sidebar{
+width:100%;
+}
+
+.stats-container{
+flex-direction:column;
+}
+
+.header h1{
+font-size:2.5rem;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+<h1>💖 IDEAL-AI Assistant</h1>
+<p>Intelligent Digital Employee Assistant for Learning & Productivity</p>
+</div>
+
+<!-- WELCOME -->
+
+<div class="welcome-card">
+<h2>Welcome, Nontokozo 👋</h2>
+<p>How can IDEAL-AI assist you today?</p>
+</div>
+
+<!-- STATS -->
+
+<div class="stats-container">
+
+<div class="stat-card">
+<h3>24</h3>
+<p>📧 Emails Generated</p>
+</div>
+
+<div class="stat-card">
+<h3>15</h3>
+<p>📝 Meeting Summaries</p>
+</div>
+
+<div class="stat-card">
+<h3>42</h3>
+<p>✅ Tasks Planned</p>
+</div>
+
+<div class="stat-card">
+<h3>18</h3>
+<p>🔍 Research Requests</p>
+</div>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<div class="sidebar-card" onclick="showTool('email')">
+📧 Email Generator
+</div>
+
+<div class="sidebar-card" onclick="showTool('meeting')">
+📝 Meeting Summaries
+</div>
+
+<div class="sidebar-card" onclick="showTool('task')">
+✅ Task Planner
+</div>
+
+<div class="sidebar-card" onclick="showTool('research')">
+🔍 Research Assistant
+</div>
+
+<div class="sidebar-card" onclick="showTool('chatbot')">
+🤖 AI Chatbot
+</div>
+
+</div>
+
+<!-- WORKSPACE -->
+
+<div class="workspace">
+
+<div id="email" class="tool active">
+
+<h2>Email Generator</h2>
+
+<input id="recipient" placeholder="Recipient Name">
+
+<textarea id="emailPurpose"
+placeholder="What is the email about?"></textarea>
+
+<button onclick="generateEmail()">Generate Email</button>
+
+<div id="emailOutput" class="output"></div>
+
+</div>
+
+<div id="meeting" class="tool">
+
+<h2>Meeting Summary</h2>
+
+<textarea id="meetingText"
+placeholder="Paste meeting notes here"></textarea>
+
+<button onclick="summarizeMeeting()">Summarize</button>
+
+<div id="meetingOutput" class="output"></div>
+
+</div>
+
+<div id="task" class="tool">
+
+<h2>Task Planner</h2>
+
+<textarea id="taskGoal"
+placeholder="Enter your goal"></textarea>
+
+<button onclick="generateTasks()">Generate Plan</button>
+
+<div id="taskOutput" class="output"></div>
+
+</div>
+
+<div id="research" class="tool">
+
+<h2>Research Assistant</h2>
+
+<input id="researchTopic"
+placeholder="Enter topic">
+
+<button onclick="generateResearch()">Research</button>
+
+<div id="researchOutput" class="output"></div>
+
+</div>
+
+<div id="chatbot" class="tool">
+
+<h2>AI Chatbot</h2>
+
+<input id="userQuestion"
+placeholder="Ask IDEAL-AI anything">
+
+<button onclick="askBot()">Send</button>
+
+<div id="chatOutput" class="output"></div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- FLOATING ASSISTANT -->
+
+<div class="floating-ai" onclick="showTool('chatbot')">
+🤖 Need Help?
+</div>
+
+<footer>
+💖 Built by Nontokozo Angela Mnisi | IDEAL-AI Assistant © 2026
+</footer>
+
+<script>
+
+function showTool(toolId){
+
+document.querySelectorAll('.tool').forEach(tool=>{
+tool.classList.remove('active');
+});
+
+document.getElementById(toolId).classList.add('active');
+}
+
+function generateEmail(){
+
+let recipient=document.getElementById("recipient").value;
+let purpose=document.getElementById("emailPurpose").value;
+
+document.getElementById("emailOutput").innerText=
+`Subject: ${purpose}
+
+Dear ${recipient},
+
+I hope you are well.
+
+I am writing regarding ${purpose}.
+
+Kind regards,
+Nontokozo`;
+}
+
+function summarizeMeeting(){
+
+let notes=document.getElementById("meetingText").value;
+
+document.getElementById("meetingOutput").innerText=
+`MEETING SUMMARY
+
+${notes}
+
+ACTION ITEMS:
+• Follow up tasks
+• Assign owners
+• Schedule next meeting`;
+}
+
+function generateTasks(){
+
+let goal=document.getElementById("taskGoal").value;
+
+document.getElementById("taskOutput").innerText=
+`TASK PLAN FOR
+
+${goal}
+
+Monday - Research
+Tuesday - Planning
+Wednesday - Development
+Thursday - Testing
+Friday - Review`;
+}
+
+function generateResearch(){
+
+let topic=document.getElementById("researchTopic").value;
+
+document.getElementById("researchOutput").innerText=
+`${topic}
+
+Benefits:
+• Better productivity
+• Faster decision making
+• Reduced costs
+• Improved efficiency
+
+Recommendations:
+• Start small
+• Train users
+• Monitor outcomes`;
+}
+
+function askBot(){
+
+let question=document.getElementById("userQuestion").value;
+
+document.getElementById("chatOutput").innerText=
+`You asked: ${question}
+
+IDEAL-AI: I can help with email generation, meeting summaries, task planning and workplace research.`;
+}
+
+</script>
+
+</body>
+</html>

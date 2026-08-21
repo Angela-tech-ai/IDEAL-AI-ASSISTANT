@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IDEAL-AI Assistant</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&displaye>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#fff,#ffd6e7);
+padding:30px;
+}
+
+.header{
+text-align:center;
+margin-bottom:30px;
+}
+
+.header h1{
+font-size:3rem;
+color:#d63384;
+}
+
+.header p{
+color:#666;
+}
+
+.welcome-card{
+background:white;
+padding:20px;
+border-radius:20px;
+text-align:center;
+margin-bottom:20px;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.stats{
+background:#ffeff7;
+padding:15px;
+border-radius:15px;
+text-align:center;
+font-weight:600;
+color:#d63384;
+margin-bottom:25px;
+}
+
+.tools-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+margin-bottom:30px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:20px;
+cursor:pointer;
+transition:.3s;
+box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+.card:hover{
+transform:translateY(-5px);
+background:#ff4f9b;
+color:white;
+}
+
+.card h3{
+margin-bottom:10px;
+}
+
+.workspace{
+background:white;
+padding:30px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(214,51,132,.15);
+}
+
+.tool{
+display:none;
+}
+
+.tool.active{
+display:block;
+}
+
+h2{
+color:#d63384;
+margin-bottom:15px;
+}
+
+input,
+textarea{
+width:100%;
+padding:15px;
+margin-bottom:15px;
+border:2px solid #ffd6e7;
+border-radius:12px;
+font-size:15px;
+}
+
+textarea{
+height:150px;
+}
+
+button{
+background:linear-gradient(135deg,#ff5fa2,#d63384);
+color:white;
+padding:14px 25px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+.output{
+margin-top:20px;
+background:#fff5fa;
+padding:20px;
+border-radius:15px;
+white-space:pre-wrap;
+}
+
+.chat-box{
+height:300px;
+overflow-y:auto;
+padding:15px;
+border-radius:15px;
+background:#fff5fa;
+margin-bottom:15px;
+}
+
+.user{
+background:#ffd6e7;
+padding:10px;
+margin:10px;
+border-radius:10px;
+text-align:right;
+}
+
+.bot{
+background:#ffeaf4;
+padding:10px;
+margin:10px;
+border-radius:10px;
+}
+
+footer{
+text-align:center;
+margin-top:30px;
+color:#d63384;
+font-weight:600;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h1>💖 IDEAL-AI Assistant</h1>
+<p>Your Intelligent Workplace Productivity Partner</p>
+</div>
+
+<div class="welcome-card">
+<h2>Welcome, Nontokozo 👋</h2>
+<p>How can IDEAL-AI help you today?</p>
+</div>
+
+<div class="stats">
+📧 24 Emails Generated | 📝 15 Summaries | ✅ 42 Tasks Planned | 🔍 18 Research Requests
+</div>
+
+<div class="tools-grid">
+
+<div class="card" onclick="showTool('email')">
+<h3>📧 Email Generator</h3>
+<p>Create professional emails instantly</p>
+</div>
+
+<div class="card" onclick="showTool('summary')">
+<h3>📝 Meeting Summaries</h3>
+<p>Generate key points & action items</p>
+</div>
+
+<div class="card" onclick="showTool('task')">
+<h3>✅ Task Planner</h3>
+<p>Plan your daily and weekly goals</p>
+</div>
+
+<div class="card" onclick="showTool('research')">
+<h3>🔍 Research Assistant</h3>
+<p>Quick workplace research support</p>
+</div>
+
+<div class="card" onclick="showTool('chatbot')">
+<h3>🤖 AI Chatbot</h3>
+<p>Ask anything work-related</p>
+</div>
+
+</div>
+
+<div class="workspace">
+
+<div id="email" class="tool active">
+<h2>Email Generator</h2>
+
+<input id="recipient" placeholder="📧 Recipient Name">
+
+<textarea id="emailPurpose"
+placeholder="Describe the purpose of your email"></textarea>
+
+<button onclick="generateEmail()">Generate Email</button>
+
+<div id="emailOutput" class="output"></div>
+</div>
+
+<div id="summary" class="tool">
+<h2>Meeting Summaries</h2>
+
+<textarea id="meetingText"
+placeholder="Paste meeting notes here"></textarea>
+
+<button onclick="summarizeMeeting()">Summarize</button>
+
+<div id="summaryOutput" class="output"></div>
+</div>
+
+<div id="task" class="tool">
+<h2>Task Planner</h2>
+
+<textarea id="taskGoal"
+placeholder="🎯 Enter your goal"></textarea>
+
+<button onclick="generateTasks()">Generate Plan</button>
+
+<div id="taskOutput" class="output"></div>
+</div>
+
+<div id="research" class="tool">
+<h2>Research Assistant</h2>
+
+<input id="researchTopic"
+placeholder="🔍 Enter research topic">
+
+<button onclick="generateResearch()">Research</button>
+
+<div id="researchOutput" class="output"></div>
+</div>
+
+<div id="chatbot" class="tool">
+<h2>AI Chatbot</h2>
+
+<div id="chatBox" class="chat-box"></div>
+
+<input id="userQuestion"
+placeholder="Ask IDEAL-AI anything">
+
+<button onclick="askBot()">Send</button>
+
+</div>
+
+</div>
+
+<footer>
+💖 IDEAL-AI Assistant © 2026
+</footer>
+
+<script>
+
+function showTool(toolId){
+
+document.querySelectorAll(".tool").forEach(tool=>{
+tool.classList.remove("active");
+});
+
+document.getElementById(toolId).classList.add("active");
+
+}
+
+function generateEmail(){
+
+let recipient=document.getElementById("recipient").value;
+
+let purpose=document.getElementById("emailPurpose").value;
+
+document.getElementById("emailOutput").innerText=
+`Subject: ${purpose}
+
+Dear ${recipient},
+
+I hope you are well.
+
+I am writing regarding ${purpose}.
+
+Thank you for your time.
+
+Kind regards`;
+}
+
+function summarizeMeeting(){
+
+let text=document.getElementById("meetingText").value;
+
+document.getElementById("summaryOutput").innerText=
+`MEETING SUMMARY
+
+${text.substring(0,200)}
+
+ACTION ITEMS
+• Follow up tasks
+• Review progress
+• Schedule next meeting`;
+}
+
+function generateTasks(){
+
+let goal=document.getElementById("taskGoal").value;
+
+document.getElementById("taskOutput").innerText=
+`TASK PLAN FOR:
+
+${goal}
+
+Monday - Research
+Tuesday - Draft
+Wednesday - Build
+Thursday - Test
+Friday - Review
+Saturday - Improve
+Sunday - Complete`;
+}
+
+function generateResearch(){
+
+let topic=document.getElementById("researchTopic").value;
+
+document.getElementById("researchOutput").innerText=
+`${topic}
+
+Benefits:
+• Improved productivity
+• Better decisions
+• Reduced costs
+
+Challenges:
+• Training requirements
+• Data privacy concerns
+
+Recommendations:
+• Start small
+• Train staff
+• Monitor progress`;
+}
+
+function askBot(){
+
+let question=document.getElementById("userQuestion").value;
+
+let chatBox=document.getElementById("chatBox");
+
+chatBox.innerHTML+=`<div class="user">${question}</div>`;
+
+chatBox.innerHTML+=`<div class="bot">IDEAL-AI: I can help with emails, research, meetings and task planning.</div>`;
+
+document.getElementById("userQuestion").value="";
+}
+
+</script>
+
+</body>
+</html>
